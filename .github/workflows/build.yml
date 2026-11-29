@@ -6,6 +6,9 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      # App ID AdMob. Sekarang ID TEST Google; ganti dengan App ID asli milikmu (format ca-app-pub-XXXX~YYYY)
+      ADMOB_APP_ID: ca-app-pub-3940256099942544~3347511713
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -21,6 +24,8 @@ jobs:
           rm -rf lib && mkdir lib && cp app_src/*.dart lib/
           sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' android/app/src/main/AndroidManifest.xml
           sed -i 's#android:label="[^"]*"#android:label="Pesta Mini"#' android/app/src/main/AndroidManifest.xml
+          sed -i "s#</application>#    <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/>\n    </application>#" android/app/src/main/AndroidManifest.xml
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' android/app/build.gradle*
       - name: Matikan Android lint (penyebab crash di assembleRelease)
         run: |
           mkdir -p ~/.gradle/init.d
