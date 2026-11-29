@@ -38,8 +38,10 @@ mixin Cd<T extends StatefulWidget> on State<T> {
   @override void dispose() { _ct?.cancel(); super.dispose(); }
 }
 
-String wtxt(List<num> s, {bool low = false}) {
-  final b = s.reduce((x, y) => low ? min(x, y) : max(x, y));
+String wtxt(Iterable<num> s0, {bool low = false}) {
+  final s = List<num>.of(s0);
+  num b = s[0];
+  for (final x in s) { b = low ? min(b, x) : max(b, x); }
   final w = [for (int i = 0; i < s.length; i++) if (s[i] == b) i];
   return w.length == 1 ? '🏆 ${EM[w[0]]} P${w[0] + 1} menang!' : '🤝 Seri!';
 }
@@ -121,7 +123,7 @@ class _ReactS extends State<ReactGame> with Cd<ReactGame> {
   @override Widget build(BuildContext c) => zones(widget.n, (p) => zone(p,
       Tx(lock[p] ? '🚫' : ph == 'go' ? '👆 TAP!' : ph == 'wait' ? '✋ Tunggu…' : '${sc[p]}', style: big(36)), onDown: () => _tap(p),
       col: lock[p] ? Colors.grey : ph == 'wait' ? const Color(0xFFE63946) : ph == 'go' ? const Color(0xFF2BA84A) : PC[p]),
-      mid: mb(ph == 'res' || ph == 'end' ? msg : cd > 0 ? '$cd' : '${sc.join(' - ')}  (3)'));
+      mid: mb(ph == 'res' || ph == 'end' ? msg : cd > 0 ? '$cd' : ph == 'go' ? 'SEKARANG! (${sc.join('-')})' : 'Tunggu hijau… (${sc.join('-')})'));
 }
 
 // ===== 24 Duel Hitung =====

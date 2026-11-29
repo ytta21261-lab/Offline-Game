@@ -59,7 +59,7 @@ const _en = <List<String>>[
   ['Giliran:', 'Turn:'], ['menang!', 'wins!'], ['Seri!', 'Draw!'], ['🔁 Main lagi', '🔁 Play again'], ['(kamu)', '(you)'], ['Gagal:', 'Failed:'],
   ['Terputus dari host', 'Disconnected from host'], ['Room penuh', 'Room full'], ['Lempar Dadu 🎲', 'Roll Dice 🎲'], ['Tangga naik', 'Ladder up'], ['Ular turun', 'Snake down'],
   ['Angka 6 = lempar lagi', 'Rolling 6 = roll again'], ['Angkanya antara', 'The number is between'], ['🔮 Tebak!', '🔮 Guess!'], ['terlalu kecil', 'too low'], ['terlalu besar', 'too high'], ['BENAR!', 'CORRECT!'],
-  ['Ronde', 'Round'], ['Tunggu…', 'Wait…'], ['Siap', 'Ready'], ['Tim Atas', 'Top team'], ['Tim Bawah', 'Bottom team'], ['Tarik!', 'Pull!'], ['Tahan', 'Hold'], ['Target: ', 'Target: '],
+  ['Ronde', 'Round'], ['Tunggu hijau…', 'Wait for green…'], ['SEKARANG!', 'NOW!'], ['Tunggu…', 'Wait…'], ['Siap', 'Ready'], ['Tim Atas', 'Top team'], ['Tim Bawah', 'Bottom team'], ['Tarik!', 'Pull!'], ['Tahan', 'Hold'], ['Target: ', 'Target: '],
   ['kalah!', 'loses!'], ['gugur!', 'is out!'], ['Giliran', 'Turn'], ['Lempar', 'Throw'], ['LEMPAR!', 'THROW!'], ['Simpan', 'Keep'], ['Poin giliran ini:', 'Turn points:'],
   ['Ambil 1-3 batang. Yang mengambil batang terakhir kalah!', 'Take 1-3 sticks. Whoever takes the last stick loses!'], ['Lebih Tinggi', 'Higher'], ['Lebih Rendah', 'Lower'],
   ['Pompa', 'Pump'], ['Lemparan', 'Throw'], ['Pilih kotak, jangan kena bom!', 'Pick a box, avoid the bomb!'], ['Lengkapi kotak untuk giliran ekstra!', 'Complete a box for an extra turn!'],

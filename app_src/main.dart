@@ -6,10 +6,13 @@ import 'solo2.dart';
 import 'mp.dart';
 import 'local1.dart';
 import 'local2.dart';
+import 'ads.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  ErrorWidget.builder = (FlutterErrorDetails d) => Material(color: const Color(0xFFFFE0E0), child: Center(child: Padding(padding: const EdgeInsets.all(16), child: Text('Ups, ada error:\n${d.exceptionAsString()}', textAlign: TextAlign.center, style: const TextStyle(color: Colors.black87, fontSize: 14)))));
   await Settings.load();
+  Ads.init();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   runApp(const PestaApp());
 }
@@ -81,11 +84,12 @@ class Home extends StatefulWidget {
 }
 class _HomeS extends State<Home> {
   int tab = 0;
-  void _open(BuildContext c, GI g) {
+  Future<void> _open(BuildContext c, GI g) async {
     final Widget p = g.mp != null ? MpScreen(g.mp!, g.i)
         : g.local != null ? LocalScreen(title: g.name, icon: g.i, build: g.local!)
         : GameScaffold(title: g.name, icon: g.i, build: g.solo!);
-    Navigator.push(c, _route(p));
+    await Navigator.push(c, _route(p));
+    Ads.played();
   }
   @override Widget build(BuildContext context) => ValueListenableBuilder<String>(valueListenable: Settings.lang, builder: (context, lang, _) {
         final list = [for (final g in games) if (tab == 0 || g.kind == tab) g];
@@ -116,6 +120,7 @@ class _HomeS extends State<Home> {
                       Text(g.kind == 2 ? '👥 Online' : g.kind == 3 ? '📱 2-4 Pemain' : '', style: ts(11)),
                     ]))));
               })),
+          const BannerBox(),
         ]))));
       });
 }
