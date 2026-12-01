@@ -26,9 +26,10 @@ jobs:
           sed -i 's#android:label="[^"]*"#android:label="Pesta Mini"#' android/app/src/main/AndroidManifest.xml
           sed -i "s#</application>#    <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/>\n    </application>#" android/app/src/main/AndroidManifest.xml
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' android/app/build.gradle*
-      - name: Pasang App ID AdMob di manifest (wajib, kalau tidak aplikasi langsung crash)
+      - name: Pasang App ID AdMob di manifest (hanya jika iklan dipakai)
         run: |
-          python3 - <<'PY'
+          if grep -q "google_mobile_ads" pubspec.app.yaml; then
+            python3 - <<'PY'
           import os, re
           p = 'android/app/src/main/AndroidManifest.xml'
           t = open(p).read()
@@ -37,8 +38,11 @@ jobs:
               t = re.sub(r'(<application\b[^>]*>)', lambda x: x.group(1) + '\n        ' + m, t, count=1)
               open(p, 'w').write(t)
           PY
-          grep -q "com.google.android.gms.ads.APPLICATION_ID" android/app/src/main/AndroidManifest.xml || { echo "App ID AdMob GAGAL dipasang"; exit 1; }
-          grep -n "APPLICATION_ID\|permission.INTERNET" android/app/src/main/AndroidManifest.xml
+            grep -q "com.google.android.gms.ads.APPLICATION_ID" android/app/src/main/AndroidManifest.xml || { echo "App ID AdMob GAGAL dipasang"; exit 1; }
+          else
+            echo "Iklan dimatikan (tanpa google_mobile_ads)"
+          fi
+          grep -n "APPLICATION_ID\|permission.INTERNET" android/app/src/main/AndroidManifest.xml || true
       - name: Matikan Android lint (penyebab crash di assembleRelease)
         run: |
           mkdir -p ~/.gradle/init.d
